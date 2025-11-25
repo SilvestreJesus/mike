@@ -10,7 +10,7 @@ return new class extends Migration
     {
         Schema::create('usuarios', function (Blueprint $table) {
             $table->id();
-            $table->string('usuario', 60);
+            $table->string('usuario', 60)->unique();
             $table->string('email', 60)->unique();
             $table->string('contrasena', 60);
             $table->timestamps();

@@ -8,6 +8,7 @@ use Illuminate\Support\Facades\Hash;
 
 class UsuarioController extends Controller
 {
+    // REGISTRO DE USUARIO
     public function registrar(Request $request)
     {
         $request->validate([
@@ -27,4 +28,31 @@ class UsuarioController extends Controller
             'usuario' => $usuario
         ], 201);
     }
+
+    // LOGIN DE USUARIO
+    public function login(Request $request)
+    {
+        $request->validate([
+            'email' => 'required|string|email',
+            'contrasena' => 'required|string',
+        ]);
+
+        // Buscar el usuario por su email
+        $usuario = Usuario::where('email', $request->email)->first();
+
+        if (!$usuario) {
+            return response()->json(['error' => 'El usuario no está registrado'], 404);
+        }
+
+        // Verificar la contraseña
+        if (!Hash::check($request->contrasena, $usuario->contrasena)) {
+            return response()->json(['error' => 'Contraseña incorrecta'], 401);
+        }
+
+        return response()->json([
+            'message' => 'Inicio de sesión exitoso',
+            'usuario' => $usuario
+        ], 200);
+    }
+    
 }
